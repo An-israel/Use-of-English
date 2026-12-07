@@ -2,6 +2,10 @@
 
 All notable changes to the JHTS website. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- New **Call for papers announcement** email, laid out like a publisher's "Submit your paper to …" mailing: view-as-webpage bar, JHTCS masthead, short pitch with a Submit button, areas of interest, manuscript guidelines, fees and bank details, "Prepare your paper" links, enquiries, and an About / Contact / Privacy / Unsubscribe footer. Content is from the flyer. Shown under Admin → Email previews; a ready-to-send copy is at `public/templates/JHTCS-call-for-papers-email.html`.
+
 ## [1.3.3] - The Unit's corrections
 
 - The publisher's name is now written as the Unit asked: "The Use of English Unit, School of General Studies, University of Nigeria, Nsukka (UNN)". "The" is no longer placed before School of General Studies, and UNN is written in full on the home page, the About and Unit pages, in the footer, emails and PDFs.

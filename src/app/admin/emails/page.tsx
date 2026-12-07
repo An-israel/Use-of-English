@@ -15,6 +15,7 @@ import {
   TransferNotAccepted,
   TransferReceived,
 } from "@/emails/templates";
+import { CallForPapersAnnouncement } from "@/emails/CallForPapersAnnouncement";
 import { requireRole } from "@/lib/auth";
 import { siteUrl } from "@/lib/env";
 import { STAFF_ROLES } from "@/lib/workflow";
@@ -39,6 +40,19 @@ const PREVIEWS: { id: string; label: string; to: string; when: string; element: 
         title="Proverbs in Translation (example)"
         url={u("/account")}
         feeDue="₦10,000 review fee"
+      />
+    ),
+  },
+  {
+    id: "call-for-papers",
+    label: "Call for papers announcement",
+    to: "Prospective authors",
+    when: "The editorial office announces a call for papers (the flyer, as an email).",
+    element: (
+      <CallForPapersAnnouncement
+        recipientEmail="ada@example.com"
+        unsubscribeUrl={u("/contact")}
+        deadline="30 April 2027"
       />
     ),
   },
