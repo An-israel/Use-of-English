@@ -212,9 +212,7 @@ export function CallForPapersAnnouncement({
                                 </h1>
                                 <p style={{ margin: "0 0 14px", fontSize: 16, lineHeight: 1.65 }}>
                                   JHTCS invites original and unpublished manuscripts from scholars, researchers and
-                                  postgraduate students for its forthcoming issues. The journal publishes work on
-                                  language, literature, culture and society, and is especially interested in research
-                                  that crosses borders between languages, cultures and disciplines.
+                                  postgraduate students for its forthcoming issues.
                                 </p>
                                 {deadline ? (
                                   <p style={{ margin: "0 0 14px", fontSize: 16, lineHeight: 1.65 }}>
@@ -244,6 +242,36 @@ export function CallForPapersAnnouncement({
                                     {CFP_SUBMISSION_EMAIL}
                                   </a>
                                 </p>
+                              </td>
+                            </tr>
+
+                            {/* Concept (comes before the areas of interest, as the Unit asked) */}
+                            <tr>
+                              <td className="pad" style={{ padding: "24px 32px 0" }}>
+                                <table
+                                  role="presentation"
+                                  width="100%"
+                                  cellPadding={0}
+                                  cellSpacing={0}
+                                  style={{ borderTop: `1px solid ${C.rule}` }}
+                                >
+                                  <tbody>
+                                    <tr>
+                                      <td style={{ padding: "24px 0 0" }}>
+                                        <H>Concept</H>
+                                        <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65 }}>
+                                          Journal of Humanities and Transcultural Studies (JHTCS), published by the Use
+                                          of English Unit, School of General Studies, University of Nigeria, Nsukka, is
+                                          a multidisciplinary peer-reviewed journal dedicated to interrogating the human
+                                          experience across disciplines, cultures, regions, and epochs. Moving beyond
+                                          the traditional boundaries of English studies alone, the journal embraces the
+                                          full breadth of the humanities, social sciences and cultures. At its core,
+                                          JHTCS champions comparative and transcultural scholarship.
+                                        </p>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
                               </td>
                             </tr>
 
