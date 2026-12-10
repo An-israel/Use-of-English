@@ -6,7 +6,7 @@ import { SubmitButton } from "@/components/forms/SubmitButton";
 
 const submit = "px-4 py-2 text-[0.9rem]";
 import { STATUS_LABEL, type SubmissionStatus } from "@/lib/workflow";
-import { addNote, changeStatus, waiveFee } from "../actions";
+import { addNote, changeStatus, forwardSubmission, waiveFee } from "../actions";
 
 const box = "admin-box";
 const field = "admin-input";
@@ -96,6 +96,51 @@ export function WaiveControl({ id, fees }: { id: string; fees: ("review" | "publ
       {state && <FormMessage status={state.ok ? "ok" : "error"} message={state.message} />}
       <SubmitButton pendingLabel="Saving…" className={submit}>
         Waive fee
+      </SubmitButton>
+    </form>
+  );
+}
+
+/** Forward the submission by email to anyone, for example a department that is not on the site yet. */
+export function ForwardControl({ id, fileCount, fileMb }: { id: string; fileCount: number; fileMb: string }) {
+  const [state, action] = useActionState(forwardSubmission, null);
+  return (
+    <form action={action} className={`${box} space-y-4`}>
+      <h3 className="font-display text-[1.15rem]">Forward by email</h3>
+      <p className="text-muted text-[0.86rem]">
+        Sends the details to the addresses you type. Replies come back to you. It is noted in the history.
+      </p>
+      <input type="hidden" name="id" value={id} />
+      <label className="admin-label">
+        Send to
+        <textarea
+          name="to"
+          rows={2}
+          required
+          placeholder="name@example.com, another@example.com"
+          autoComplete="off"
+          spellCheck={false}
+          className={field}
+        />
+        <span className="text-muted mt-1 block text-[0.78rem]">
+          Separate addresses with commas, spaces or new lines (up to 10).
+        </span>
+      </label>
+      <label className="admin-label">
+        Message (optional)
+        <textarea name="message" rows={3} className={field} />
+      </label>
+      {fileCount > 0 && (
+        <label className="flex items-start gap-2 text-[0.92rem]">
+          <input type="checkbox" name="attach" defaultChecked className="mt-1 accent-[var(--brand)]" />
+          <span>
+            Attach the files ({fileCount} {fileCount === 1 ? "file" : "files"}, {fileMb} MB)
+          </span>
+        </label>
+      )}
+      {state && <FormMessage status={state.ok ? "ok" : "error"} message={state.message} />}
+      <SubmitButton pendingLabel="Sending…" className={submit}>
+        Forward
       </SubmitButton>
     </form>
   );

@@ -11,6 +11,7 @@ import {
   ReviewReminder,
   ReviewSubmitted,
   StatusChanged,
+  SubmissionForwarded,
   SubmissionReceived,
   TransferNotAccepted,
   TransferReceived,
@@ -40,6 +41,37 @@ const PREVIEWS: { id: string; label: string; to: string; when: string; element: 
         title="Proverbs in Translation (example)"
         url={u("/account")}
         feeDue="₦10,000 review fee"
+      />
+    ),
+  },
+  {
+    id: "forwarded",
+    label: "Submission forwarded",
+    to: "Anyone an editor types in",
+    when: "An editor uses “Forward by email” on a submission (for example, to a department not yet on the site).",
+    element: (
+      <SubmissionForwarded
+        senderName="Ifeyinwa David-Ojukwu"
+        senderEmail="editor@example.com"
+        note="Please see this new submission for the department’s records."
+        publicId="JHTCS-2027-0042"
+        title="Proverbs in Translation (example)"
+        type="Research Article"
+        subject="Language, Literature and Linguistics"
+        status="Under review"
+        receivedAt="14 January 2027"
+        authors={[
+          {
+            name: "Ada Okafor",
+            affiliation: "University of Nigeria, Nsukka",
+            email: "ada@example.com",
+            corresponding: true,
+          },
+        ]}
+        keywords={["proverbs", "translation", "Igbo"]}
+        citationStyle="APA 7th edition"
+        abstract="An example abstract: the study compares how Igbo proverbs are rendered in three English translations."
+        attachments={["Manuscript.docx", "Title page.docx"]}
       />
     ),
   },

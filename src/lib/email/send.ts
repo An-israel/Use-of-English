@@ -18,6 +18,8 @@ export type SendInput = {
   /** A stable key so retries never send the same email twice */
   dedupeKey?: string;
   replyTo?: string;
+  /** Files to attach (for example a forwarded manuscript). */
+  attachments?: { filename: string; content: Buffer }[];
 };
 
 /**
@@ -93,6 +95,7 @@ export async function sendEmail(input: SendInput): Promise<"sent" | "logged" | "
             html,
             text,
             replyTo: input.replyTo,
+            attachments: input.attachments,
           }),
         10_000,
       ),

@@ -4,6 +4,8 @@ All notable changes to the JHTS website. Versions follow [Semantic Versioning](h
 
 ## [Unreleased]
 
+- **Forward a submission by email.** Every submission page in the admin has a new **Forward by email** panel (editors and Super Admins). Type one or more email addresses (commas, spaces or new lines; up to 10), add an optional message, choose whether to attach the author's files (manuscript, title page, cover letter and the latest revision, up to 20 MB together), and press Forward. Each address gets its own email with the submission's details, authors, abstract and files; replies go to the editor who forwarded it. Staff-only files (plagiarism reports, reviewers' comments and reports) are never attached. Each forward is noted in the submission's history as an internal note. The email is shown under Admin → Email previews → "Submission forwarded".
+
 - New **Call for papers announcement** email (with a Concept section before the areas of interest, and a JPG copy), laid out like a publisher's "Submit your paper to …" mailing: view-as-webpage bar, JHTCS masthead, short pitch with a Submit button, areas of interest, manuscript guidelines, fees and bank details, "Prepare your paper" links, enquiries, and an About / Contact / Privacy / Unsubscribe footer. Content is from the flyer. Shown under Admin → Email previews; a ready-to-send copy is at `public/templates/JHTCS-call-for-papers-email.html`.
 
 ## [1.3.3] - The Unit's corrections
