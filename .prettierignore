@@ -4,3 +4,5 @@ supabase/seed.sql
 package-lock.json
 screenshots
 supabase/templates
+# Generated, ready-to-send email HTML: reformatting could change how mail apps render it
+public/templates/JHTCS-call-for-papers-email.html
