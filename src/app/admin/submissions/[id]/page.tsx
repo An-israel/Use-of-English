@@ -7,11 +7,12 @@ import { requireRole } from "@/lib/auth";
 import { getFlags, getSettings } from "@/lib/data";
 import { formatDate, formatNaira, isPast, isoDateFromNow } from "@/lib/format";
 import { userClient } from "@/lib/supabase/clients";
+import { FORWARDABLE_FILE_KINDS } from "@/lib/forward";
 import { RECOMMENDATION_LABEL, REVIEW_STATUS_LABEL, type Recommendation } from "@/lib/submission";
 import { ARTICLE_TYPE_LABEL, type ArticleType } from "@/lib/types";
 import { STATUS_LABEL, editorTransitions, type SubmissionStatus } from "@/lib/workflow";
 import { cancelReview, createArticleFromSubmission, extendReview, shareReviewComments } from "../review-actions";
-import { NoteControl, StatusControl, WaiveControl } from "./Controls";
+import { ForwardControl, NoteControl, StatusControl, WaiveControl } from "./Controls";
 import { EditorialDetails, InviteReviewer, StaffUpload, type ReviewerOption } from "./Panels";
 
 export const metadata = { title: "Submission" };
@@ -133,6 +134,11 @@ export default async function AdminSubmissionPage({ params }: { params: Promise<
       role: p.role,
       load: loads?.filter((l) => l.reviewer_id === p.id).length ?? 0,
     }));
+  const forwardable = new Map<string, number>();
+  for (const f of [...(files.data ?? [])].sort((a, b) => b.version - a.version))
+    if ((FORWARDABLE_FILE_KINDS as readonly string[]).includes(f.kind) && !forwardable.has(f.kind))
+      forwardable.set(f.kind, f.size_bytes);
+  const forwardBytes = [...forwardable.values()].reduce((n, b) => n + b, 0);
   const due = isoDateFromNow(21);
   const canCreateArticle = ["accepted_awaiting_fee", "in_production", "published"].includes(status);
   const box = "admin-box";
@@ -402,6 +408,9 @@ export default async function AdminSubmissionPage({ params }: { params: Promise<
           </section>
           {canEdit && <WaiveControl id={s.id} fees={["super_admin", "editor"].includes(viewer.role) ? waivable : []} />}
           {canEdit && <NoteControl id={s.id} />}
+          {canEdit && viewer.role !== "finance_officer" && (
+            <ForwardControl id={s.id} fileCount={forwardable.size} fileMb={(forwardBytes / 1024 / 1024).toFixed(1)} />
+          )}
         </aside>
       </div>
     </>

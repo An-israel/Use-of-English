@@ -378,3 +378,97 @@ export function AuthMessage({
     </Layout>
   );
 }
+
+/** A submission forwarded by an editor to someone outside the site (for example, a department that has no account yet). */
+export function SubmissionForwarded({
+  senderName,
+  senderEmail,
+  note,
+  publicId,
+  title,
+  type,
+  subject,
+  status,
+  receivedAt,
+  authors,
+  keywords,
+  citationStyle,
+  abstract,
+  attachments,
+  skippedAttachments,
+}: {
+  senderName: string;
+  senderEmail: string;
+  note: string;
+  publicId: string;
+  title: string;
+  type: string;
+  subject: string;
+  status: string;
+  receivedAt: string;
+  authors: { name: string; affiliation: string | null; email: string; corresponding: boolean }[];
+  keywords: string[];
+  citationStyle: string;
+  abstract: string;
+  attachments: string[];
+  /** True when the files were left off because they were too large to send by email. */
+  skippedAttachments?: boolean;
+}) {
+  return (
+    <Layout preview={`${publicId}: ${title}`} title="A submission to JHTCS, forwarded to you">
+      <P>
+        {senderName} ({senderEmail}) has forwarded this submission, received through the Journal of Humanities and
+        Transcultural Studies website. Reply to this email to reach {senderName}.
+      </P>
+      {note && (
+        <blockquote
+          style={{
+            borderLeft: "2px solid #E1B521",
+            margin: "16px 0",
+            padding: "4px 0 4px 16px",
+            fontStyle: "italic",
+            color: "#3a352d",
+            whiteSpace: "pre-line",
+          }}
+        >
+          {note}
+        </blockquote>
+      )}
+      <Facts
+        rows={[
+          ["Submission ID", publicId],
+          ["Title", title],
+          ["Type", type],
+          ["Subject area", subject],
+          ["Status", status],
+          ["Received", receivedAt],
+          ["Keywords", keywords.join(", ")],
+          ["Citation style", citationStyle],
+        ]}
+      />
+      <p style={{ fontFamily: "Arial, Helvetica, sans-serif", fontSize: 13, color: "#6A6A5C", margin: "16px 0 4px" }}>
+        AUTHORS
+      </p>
+      {authors.map((a) => (
+        <P key={a.email}>
+          <strong>{a.name}</strong>
+          {a.corresponding ? " (corresponding author)" : ""}
+          <br />
+          <span style={{ color: "#6A6A5C" }}>{[a.affiliation, a.email].filter(Boolean).join(" · ")}</span>
+        </P>
+      ))}
+      <p style={{ fontFamily: "Arial, Helvetica, sans-serif", fontSize: 13, color: "#6A6A5C", margin: "16px 0 4px" }}>
+        ABSTRACT
+      </p>
+      <P>{abstract}</P>
+      {attachments.length > 0 && (
+        <P>
+          <strong>Attached:</strong> {attachments.join("; ")}
+        </P>
+      )}
+      {skippedAttachments && (
+        <P>The manuscript files were too large to attach. Please ask {senderName} to send them separately.</P>
+      )}
+    </Layout>
+  );
+}

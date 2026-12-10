@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getViewer } from "@/lib/auth";
 import { getFlags, getSettings } from "@/lib/data";
+import { MAX_FORWARD_RECIPIENTS, parseRecipients } from "@/lib/forward";
+import { forwardSubmissionByEmail } from "@/lib/forward-submission";
 import { kickJobs } from "@/lib/jobs/kick";
 import { userClient } from "@/lib/supabase/clients";
 import { STATUSES, STATUS_LABEL, editorTransitions, type SubmissionStatus } from "@/lib/workflow";
@@ -93,6 +95,43 @@ export async function addNote(_: Result | null, form: FormData): Promise<Result>
   if (error) return { ok: false, message: "Couldn’t save the message." };
   revalidatePath(`/admin/submissions/${id}`);
   return { ok: true, message: visibility === "author" ? "Message sent to the author." : "Internal note saved." };
+}
+
+/**
+ * Forwards a submission by email to addresses the editor types in, for people (such as a department) who
+ * can't yet see it on the site. The forward is recorded in the submission's history as an internal note.
+ */
+export async function forwardSubmission(_: Result | null, form: FormData): Promise<Result> {
+  if (!validArgs(z.object({ id: Id, to: z.string().max(2000), message: z.string().max(4000) }), fields(form)))
+    return INVALID;
+  const viewer = await getViewer();
+  if (!viewer || !["super_admin", "editor", "book_review_editor"].includes(viewer.role))
+    return { ok: false, message: "Not allowed." };
+  const id = String(form.get("id"));
+  const { valid, invalid } = parseRecipients(String(form.get("to")));
+  if (invalid.length) return { ok: false, message: `This doesn’t look like an email address: ${invalid.join(", ")}.` };
+  if (!valid.length) return { ok: false, message: "Type at least one email address." };
+  if (valid.length > MAX_FORWARD_RECIPIENTS)
+    return { ok: false, message: `Forward to at most ${MAX_FORWARD_RECIPIENTS} addresses at a time.` };
+
+  const note = String(form.get("message") ?? "").trim();
+  const out = await forwardSubmissionByEmail({
+    submissionId: id,
+    recipients: valid,
+    note,
+    attachFiles: form.get("attach") === "on",
+    sender: { name: viewer.fullName || viewer.email, email: viewer.email },
+  });
+  if (out.sentTo.length) {
+    await (await userClient()).from("submission_events").insert({
+      submission_id: id,
+      actor_id: viewer.id,
+      message: `Forwarded by email to ${out.sentTo.join(", ")}.`,
+      visibility: "internal",
+    });
+    revalidatePath(`/admin/submissions/${id}`);
+  }
+  return { ok: out.ok, message: out.message };
 }
 
 export async function waiveFee(_: Result | null, form: FormData): Promise<Result> {
