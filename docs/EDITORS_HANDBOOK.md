@@ -105,7 +105,7 @@ Refunds are paid back from the journal’s account and then recorded on the webs
 ## Pages, the board and messages
 
 - [Pages](https://www.jhtcs.org/admin/pages): About, Aims and Scope, the author guidelines and the policies. Edit with the live preview beside you. Every save keeps the previous version under **Version history**; **Restore** brings one back.
-- [Call for Papers](https://www.jhtcs.org/admin/call-for-papers): the current call and its deadline, shown on the home page with a countdown.
+- [Call for Papers](https://www.jhtcs.org/admin/call-for-papers): the current call, shown on the home page.
 - [Editorial board](https://www.jhtcs.org/admin/board): members, photos, groups and terms. Drag to reorder.
 - [Messages](https://www.jhtcs.org/admin/messages): the contact form inbox. Mark messages read and archive them once answered.
 - [Book reviews](https://www.jhtcs.org/admin/book-reviews): reviews with the book’s details and cover.

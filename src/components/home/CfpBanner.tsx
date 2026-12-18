@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/ui/icons";
-import { formatDate } from "@/lib/format";
 import type { CallForPapers } from "@/lib/types";
-import { Countdown } from "./Countdown";
 
 export function CfpBanner({ cfp }: { cfp: CallForPapers }) {
   return (
@@ -22,8 +20,6 @@ export function CfpBanner({ cfp }: { cfp: CallForPapers }) {
             </h2>
             <p className="text-muted mt-4 max-w-[30rem]">{cfp.bannerText}</p>
             <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-[0.92rem]">
-              <dt className="smallcaps text-muted">Deadline</dt>
-              <dd className="tabular">{formatDate(cfp.submissionDeadline)}</dd>
               {cfp.publicationMonth && (
                 <>
                   <dt className="smallcaps text-muted">Publication</dt>
@@ -33,7 +29,6 @@ export function CfpBanner({ cfp }: { cfp: CallForPapers }) {
             </dl>
           </div>
           <div className="col-span-12 flex flex-col justify-between gap-10 lg:col-span-5 lg:col-start-8">
-            <Countdown deadline={cfp.submissionDeadline} />
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/submit"

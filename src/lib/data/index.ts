@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { isDemoMode } from "@/lib/env";
+import { withArticle } from "@/lib/unit-name";
 import { demoSource } from "./demo";
 import { supabaseSource } from "./supabase";
 import type { ContentSource, SearchParams } from "./source";
@@ -30,7 +31,14 @@ export async function getSettings() {
   "use cache";
   cacheTag(TAGS.settings);
   cacheLife("hours");
-  return source.settings();
+  const s = await source.settings();
+  return {
+    ...s,
+    publisher: withArticle(s.publisher),
+    publisherShort: withArticle(s.publisherShort),
+    postalAddress: withArticle(s.postalAddress),
+    seo: { ...s.seo, description: withArticle(s.seo.description) },
+  };
 }
 
 export async function getFlags() {

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Emblem } from "@/components/brand/Emblem";
 import { Weave } from "@/components/weave/Weave";
 import { ArrowRightIcon } from "@/components/ui/icons";
-import { formatDate } from "@/lib/format";
 import { issuePath } from "@/lib/issues";
 import type { CallForPapers, IssueSummary, SiteSettings } from "@/lib/types";
 
@@ -67,8 +66,7 @@ export function Hero({ settings, cfp, current, submissionsOpen }: Props) {
             <p className="text-muted mt-10 flex max-w-[40rem] items-start gap-3 text-[0.95rem]" role="status">
               <span className="bg-accent mt-[0.45rem] inline-block size-2 shrink-0 rotate-45" aria-hidden="true" />
               <span>
-                Now accepting submissions for <span className="text-fg">{cfp.targetLabel}</span>. Deadline{" "}
-                <span className="tabular text-fg">{formatDate(cfp.submissionDeadline)}</span>.
+                Now accepting submissions for <span className="text-fg">{cfp.targetLabel}</span>.
               </span>
             </p>
           )}

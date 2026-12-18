@@ -12,7 +12,6 @@ export type CallValues = {
   target_label: string;
   summary_html: string;
   banner_text: string;
-  deadline: string;
   review_period: string;
   publication_month: string;
   is_active: boolean;
@@ -45,14 +44,7 @@ export function CallForm({ values, issues }: { values?: CallValues; issues: { va
           hint="Shown on the site, e.g. Vol. 1 No. 1 (March 2027)."
         />
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <AField
-          label="Submission deadline (Lagos time)"
-          name="deadline"
-          type="datetime-local"
-          defaultValue={values?.deadline}
-          required
-        />
+      <div className="grid gap-3 sm:grid-cols-2">
         <AField
           label="Review period"
           name="review_period"

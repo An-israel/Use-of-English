@@ -109,13 +109,12 @@ out.push("");
 
 out.push("-- Call for Papers (one active)");
 out.push(
-  `insert into public.call_for_papers (id, title, target_label, summary_html, banner_text, submission_deadline, review_period, publication_month, is_active) values (${[
+  `insert into public.call_for_papers (id, title, target_label, summary_html, banner_text, review_period, publication_month, is_active) values (${[
     stableUuid("cfp:1"),
     callForPapers.title,
     callForPapers.targetLabel,
     callForPapers.summaryHtml,
     callForPapers.bannerText,
-    callForPapers.submissionDeadline,
     callForPapers.reviewPeriod,
     callForPapers.publicationMonth,
     true,

@@ -1,27 +1,11 @@
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { StatusPill } from "@/components/admin/StatusPill";
 import { requireRole } from "@/lib/auth";
-import { formatDate } from "@/lib/format";
 import { issueLabel } from "@/lib/issues";
 import { userClient } from "@/lib/supabase/clients";
 import { CallForm } from "./CallForm";
 
 export const metadata = { title: "Call for Papers" };
-
-/** "2027-01-15T23:59" in Lagos time, for datetime-local inputs. */
-function lagosLocal(iso: string): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Africa/Lagos",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).formatToParts(new Date(iso));
-  const g = (t: string) => parts.find((p) => p.type === t)?.value ?? "00";
-  return `${g("year")}-${g("month")}-${g("day")}T${g("hour") === "24" ? "00" : g("hour")}:${g("minute")}`;
-}
 
 export default async function CallsPage() {
   await requireRole(["super_admin", "editor"], "/admin/call-for-papers");
@@ -30,10 +14,10 @@ export default async function CallsPage() {
     db
       .from("call_for_papers")
       .select(
-        "id, version, title, target_issue_id, target_label, summary_html, banner_text, submission_deadline, review_period, publication_month, is_active, updated_at",
+        "id, version, title, target_issue_id, target_label, summary_html, banner_text, review_period, publication_month, is_active, updated_at",
       )
       .order("is_active", { ascending: false })
-      .order("submission_deadline", { ascending: false }),
+      .order("updated_at", { ascending: false }),
     db
       .from("issues")
       .select("id, number, month, volume:volumes ( number, year )")
@@ -49,7 +33,7 @@ export default async function CallsPage() {
       <AdminPageHeader
         crumbs={[{ href: "/admin", label: "Admin" }]}
         title="Call for Papers"
-        description="One call is active at a time. It drives the Call for Papers page, the home-page countdown and the site banner."
+        description="One call is active at a time. It drives the Call for Papers page and the site banner."
       />
       <div className="grid grid-cols-12 gap-6 px-5 py-8 lg:px-10">
         <div className="col-span-12 space-y-4 xl:col-span-8">
@@ -58,7 +42,7 @@ export default async function CallsPage() {
               <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3">
                 <span className="font-display text-[1.15rem]">{c.title}</span>
                 <StatusPill status={c.is_active ? "published" : "draft"} />
-                <span className="text-muted text-[0.84rem]">Deadline {formatDate(c.submission_deadline)}</span>
+                <span className="text-muted text-[0.84rem]">{c.target_label}</span>
               </summary>
               <div className="mt-5">
                 <CallForm
@@ -71,7 +55,6 @@ export default async function CallsPage() {
                     target_label: c.target_label,
                     summary_html: c.summary_html,
                     banner_text: c.banner_text,
-                    deadline: lagosLocal(c.submission_deadline),
                     review_period: c.review_period ?? "",
                     publication_month: c.publication_month ?? "",
                     is_active: c.is_active,

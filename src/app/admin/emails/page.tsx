@@ -80,13 +80,7 @@ const PREVIEWS: { id: string; label: string; to: string; when: string; element: 
     label: "Call for papers announcement",
     to: "Prospective authors",
     when: "The editorial office announces a call for papers (the flyer, as an email).",
-    element: (
-      <CallForPapersAnnouncement
-        recipientEmail="ada@example.com"
-        unsubscribeUrl={u("/contact")}
-        deadline="30 April 2027"
-      />
-    ),
+    element: <CallForPapersAnnouncement recipientEmail="ada@example.com" unsubscribeUrl={u("/contact")} />,
   },
   {
     id: "auth-signup",

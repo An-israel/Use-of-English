@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FEE_INTEGRITY_STATEMENT } from "@/content/journal";
-import { Countdown } from "@/components/home/Countdown";
 import { EmptyState } from "@/components/journal/EmptyState";
 import { PageHeader } from "@/components/journal/PageHeader";
 import { getCallForPapers, getCategories, getFlags, getSettings } from "@/lib/data";
-import { formatDate, formatNaira } from "@/lib/format";
+import { formatNaira } from "@/lib/format";
 import { sanitize } from "@/lib/sanitize";
 
 export const metadata: Metadata = {
   title: "Call for Papers",
-  description: "The current JHTCS call for papers: the next issue, its deadline and how to submit.",
+  description: "The current JHTCS call for papers: the next issue and how to submit.",
   alternates: { canonical: "/call-for-papers" },
 };
 
@@ -67,17 +66,7 @@ export default async function CallForPapersPage() {
           </div>
           <aside className="col-span-12 lg:col-span-4 lg:col-start-9">
             <div className="border-rule bg-surface space-y-8 rounded-[3px] border p-7 lg:sticky lg:top-24">
-              <div>
-                <p className="smallcaps text-muted text-[0.78rem]">Time left to submit</p>
-                <div className="mt-4">
-                  <Countdown deadline={cfp.submissionDeadline} />
-                </div>
-              </div>
-              <dl className="border-rule space-y-3 border-t pt-6 text-[0.92rem]">
-                <div>
-                  <dt className="text-muted">Submission deadline</dt>
-                  <dd className="tabular font-display mt-0.5 text-[1.2rem]">{formatDate(cfp.submissionDeadline)}</dd>
-                </div>
+              <dl className="space-y-3 text-[0.92rem]">
                 {cfp.reviewPeriod && (
                   <div>
                     <dt className="text-muted">Review period</dt>

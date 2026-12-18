@@ -36,7 +36,7 @@ export const NAV: NavGroup[] = [
     id: "authors",
     label: "Authors",
     links: [
-      { label: "Call for Papers", href: "/call-for-papers", description: "The current call and its deadline" },
+      { label: "Call for Papers", href: "/call-for-papers", description: "The current call and how to submit" },
       {
         label: "Author Guidelines",
         href: "/author-guidelines",

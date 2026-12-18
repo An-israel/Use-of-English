@@ -210,7 +210,6 @@ export const callForPapers: CallForPapers = {
   summaryHtml:
     "<p>The Journal of Humanities and Transcultural Studies invites original research articles, theoretical papers, critical reviews and book reviews for its inaugural issue and forthcoming issues. Submissions are welcome across all nine areas of interest of the journal, from language, literature and linguistics to technology, innovation and digital cultures. We are especially interested in work that crosses borders between languages, cultures and disciplines.</p><p>Scholars, researchers, and undergraduate and postgraduate students are all welcome to submit. Every manuscript is screened by the editors, checked for plagiarism and sent for double-blind peer review.</p>",
   bannerText: "Now accepting submissions for the inaugural issue.",
-  submissionDeadline: "2027-01-15T23:59:00+01:00",
   reviewPeriod: "January to February 2027 [TO CONFIRM]",
   publicationMonth: "March 2027",
 };
