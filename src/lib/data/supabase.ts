@@ -185,7 +185,7 @@ export const supabaseSource: ContentSource = {
     const r: Row | null = must(
       await publicClient()
         .from("call_for_papers")
-        .select("title, target_label, summary_html, banner_text, submission_deadline, review_period, publication_month")
+        .select("title, target_label, summary_html, banner_text, review_period, publication_month")
         .eq("is_active", true)
         .maybeSingle(),
     );
@@ -195,7 +195,6 @@ export const supabaseSource: ContentSource = {
       targetLabel: r.target_label as string,
       summaryHtml: r.summary_html as string,
       bannerText: r.banner_text as string,
-      submissionDeadline: r.submission_deadline as string,
       reviewPeriod: (r.review_period as string) ?? null,
       publicationMonth: (r.publication_month as string) ?? null,
     };

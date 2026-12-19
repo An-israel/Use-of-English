@@ -146,7 +146,6 @@ export type CallForPapers = {
   targetLabel: string;
   summaryHtml: string;
   bannerText: string;
-  submissionDeadline: string;
   reviewPeriod: string | null;
   publicationMonth: string | null;
 };

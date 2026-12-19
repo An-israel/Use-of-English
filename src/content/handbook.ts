@@ -167,7 +167,7 @@ export const HANDBOOK: HandbookSection[] = [
       {
         list: [
           "[Pages](/admin/pages): About, Aims and Scope, the author guidelines and the policies. Edit with the live preview beside you. Every save keeps the previous version under **Version history**; **Restore** brings one back.",
-          "[Call for Papers](/admin/call-for-papers): the current call and its deadline, shown on the home page with a countdown.",
+          "[Call for Papers](/admin/call-for-papers): the current call, shown on the home page.",
           "[Editorial board](/admin/board): members, photos, groups and terms. Drag to reorder.",
           "[Messages](/admin/messages): the contact form inbox. Mark messages read and archive them once answered.",
           "[Book reviews](/admin/book-reviews): reviews with the book’s details and cover.",

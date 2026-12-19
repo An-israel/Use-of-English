@@ -75,14 +75,11 @@ function H({ children }: { children: ReactNode }) {
 export function CallForPapersAnnouncement({
   recipientEmail,
   unsubscribeUrl,
-  deadline,
 }: {
   /** Shown in the footer ("This message was sent to …"). */
   recipientEmail?: string;
   /** The one-click unsubscribe address. The UNSUBSCRIBE link is left out when this is not given. */
   unsubscribeUrl?: string;
-  /** Optional submission deadline, already formatted (for example "30 April 2027"). */
-  deadline?: string;
 }) {
   const areas = categories.map((c) => c.name);
   const { fees, bankAccount, enquiries } = settings;
@@ -214,11 +211,6 @@ export function CallForPapersAnnouncement({
                                   JHTCS invites original and unpublished manuscripts from scholars, researchers and
                                   postgraduate students for its forthcoming issues.
                                 </p>
-                                {deadline ? (
-                                  <p style={{ margin: "0 0 14px", fontSize: 16, lineHeight: 1.65 }}>
-                                    <strong>Submission deadline:</strong> {deadline}
-                                  </p>
-                                ) : null}
                                 <p style={{ margin: "22px 0 8px" }}>
                                   <a
                                     href={link("/submit")}

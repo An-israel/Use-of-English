@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getCallForPapers, getCurrentIssue, getFlags, getSettings } from "@/lib/data";
 import { NAV } from "@/lib/nav";
 import { issueLabel, issuePath } from "@/lib/issues";
-import { formatDate } from "@/lib/format";
 import { IssueCover } from "@/components/weave/IssueCover";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { HeaderClient } from "./HeaderClient";
@@ -54,9 +53,6 @@ export async function Header() {
       <div>
         <span className="smallcaps text-muted block text-[0.78rem]">Call for papers</span>
         <p className="font-display text-fg mt-2 text-[1.35rem] leading-snug">{cfp.targetLabel}</p>
-        <p className="text-muted mt-2 text-[0.92rem]">
-          Deadline <span className="tabular text-fg">{formatDate(cfp.submissionDeadline)}</span>
-        </p>
         <Link
           href="/call-for-papers"
           className="text-brand mt-5 inline-flex items-center gap-2 text-[0.92rem] hover:underline"
